@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ScanSavvy — A mobile retail product scanner using deep learning classification and transfer learning, developed with an Agile project management approach.">
+  <meta name="author" content="Toluwalope Bada">
+  <title>ScanSavvy — Mobile Retail Product Scanner</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Hero -->
+  <header class="hero" id="top">
+    <div class="container hero-inner">
+      <img src="assets/images/logo.png" alt="ScanSavvy logo" class="hero-logo">
+      <h1 class="paper-title">
+        Design and Development of a Mobile Retail Product Scanner<br>
+        Using Deep Learning Classification and Transfer Learning:<br>
+        An Agile Project Management Approach
+      </h1>
+
+      <div class="authors">
+        <span class="author">Toluwalope Bada<sup>1</sup></span>
+        <span class="author">Supervisor: Dr Yanran Li<sup>1</sup></span>
+      </div>
+      <div class="affiliations">
+        <sup>1</sup> School of Computer Science and Technology · MSc Applied Computing and Information Technology with Project Management
+      </div>
+
+      <div class="btn-group">
+        <a href="#demo" class="btn btn-primary"><i class="fas fa-play"></i> Demo Video</a>
+        <a href="https://github.com/Tbada/Scan_Savvy" class="btn" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+        <a href="#bibtex" class="btn"><i class="fas fa-quote-right"></i> BibTeX</a>
+        <a href="#results" class="btn"><i class="fas fa-chart-bar"></i> Results</a>
+      </div>
+
+      <p class="venue-badge">MSc Project Defence · Academic Year 2025/2026 · Open Food Facts Benchmark</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Abstract -->
+    <section class="section" id="abstract">
+      <div class="container narrow">
+        <h2>Abstract</h2>
+        <p>
+          The rapid integration of artificial intelligence into mobile applications has created new opportunities for
+          smart systems that classify retail food products and deliver important product information at the point of use.
+          This research designs <strong>ScanSavvy</strong>, a mobile retail product scanner that employs transfer learning
+          for image classification, integrates barcode recognition and Open Food Facts product data, and supports real-time
+          identification on a smartphone. Barcode scanning is an optional capability that improves reliability when barcodes
+          are present. Seven deep learning architectures were trained and evaluated on a 6,000-image Open Food Facts dataset
+          spanning <strong>12 retail food categories</strong> (Xception was deferred due to time constraints).
+          <strong>MobileNetV2</strong> was the best-performing model, achieving <strong>93.1% Top-1 accuracy</strong> and
+          <strong>0.928 macro F1</strong> with a TensorFlow Lite footprint of only <strong>2.43&nbsp;MB</strong>; model
+          performance ranged from 76.4% to 93.1%. The Flutter application operates online and offline, combining on-device
+          inference with nutrition tracking and an AI advisor. Overall, the study shows that lightweight transfer learning,
+          optional barcode lookup, and nutrition support can be combined effectively to help end users make informed retail
+          food decisions.
+        </p>
+      </div>
+    </section>
+
+    <!-- Demo Video -->
+    <section class="section section-alt" id="demo">
+      <div class="container">
+        <h2>Demo Video</h2>
+        <p class="section-lead">
+          Watch ScanSavvy identify retail products via barcode scanning, camera capture, and on-device deep learning.
+        </p>
+
+        <div class="video-wrapper">
+          <!--
+            OPTION A — Local video (recommended for GitHub Pages):
+            1. Record your demo and save it as assets/videos/demo.mp4
+            2. Uncomment the <video> block below and remove the placeholder.
+
+            OPTION B — YouTube embed:
+            Replace the placeholder with:
+            <iframe src="https://youtube.com/shorts/UlITTh4pJMo?si=Khbm_k25H9Z-9x2J" ...></iframe>
+          -->
+          <div class="video-placeholder" id="video-placeholder">
+            <i class="fas fa-film"></i>
+            <p><strong>Add your demo video</strong></p>
+            <p class="small">Place <code>demo.mp4</code> in <code>assets/videos/</code> or embed a YouTube link in <code>index.html</code>.</p>
+          </div>
+
+          <video id="demo-video" class="demo-video hidden" controls playsinline poster="assets/images/logo.png">
+            <source src="assets\videos\VID-20260715-WA0039.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pipeline -->
+    <section class="section" id="method">
+      <div class="container">
+        <h2>Method</h2>
+        <p class="section-lead">
+          ScanSavvy uses a hybrid identification pipeline that prioritizes fast barcode lookup, then falls back to
+          on-device deep learning classification when no barcode is detected, with optional cloud recognition
+          and nutrition enrichment.
+        </p>
+
+        <div class="pipeline">
+          <div class="pipeline-step">
+            <div class="step-icon"><i class="fas fa-camera"></i></div>
+            <h3>1. Capture</h3>
+            <p>Live camera stream or gallery image</p>
+          </div>
+          <div class="pipeline-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="pipeline-step">
+            <div class="step-icon"><i class="fas fa-barcode"></i></div>
+            <h3>2. Barcode</h3>
+            <p>ML Kit barcode detection → Open Food Facts lookup</p>
+          </div>
+          <div class="pipeline-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="pipeline-step">
+            <div class="step-icon"><i class="fas fa-microchip"></i></div>
+            <h3>3. On-Device</h3>
+            <p>MobileNetV2 TFLite classification, offline-capable</p>
+          </div>
+          <div class="pipeline-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="pipeline-step">
+            <div class="step-icon"><i class="fas fa-cloud"></i></div>
+            <h3>4. Cloud Fallback</h3>
+            <p>Optional cloud recognition when connectivity allows</p>
+          </div>
+          <div class="pipeline-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="pipeline-step">
+            <div class="step-icon"><i class="fas fa-apple-whole"></i></div>
+            <h3>5. Enrich</h3>
+            <p>Nutrition, allergens, Nutri-Score, basket &amp; history</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Training Pipeline</h3>
+            <ul>
+              <li><strong>Dataset:</strong> 6,000 images from Open Food Facts (12 categories × 500 images)</li>
+              <li><strong>Split:</strong> 70% train / 15% val / 15% test (4,200 / 900 / 900), 224×224 input with flip, brightness, and contrast augmentation</li>
+              <li><strong>Architectures:</strong> Seven ImageNet-pretrained CNNs — MobileNetV2/V3, EfficientNetB0/V2B0, ResNet50V2, DenseNet121, InceptionV3 (Xception deferred due to time constraints)</li>
+              <li><strong>Fine-tuning:</strong> Two-phase transfer learning — frozen base (LR 0.001, ≤8 epochs) then top-30 layers unfrozen (LR 0.0001, ≤15 epochs) with early stopping</li>
+              <li><strong>Export:</strong> TFLite with DEFAULT optimizations for Flutter deployment</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Deployed Model</h3>
+            <ul>
+              <li><strong>Winner:</strong> MobileNetV2 (~2.26M parameters)</li>
+              <li><strong>Size:</strong> 2.43 MB TFLite</li>
+              <li><strong>Input:</strong> 224×224 RGB, MobileNetV2 normalisation to [−1, +1]</li>
+              <li><strong>Categories:</strong> beverages, chocolates, breakfast cereals, yogurts, snacks, breads, cheeses, frozen foods, coffees, teas, plant-based foods, dairy</li>
+              <li><strong>Latency:</strong> ~194 ms inference (benchmark device)</li>
+              <li><strong>Selection:</strong> Highest top-1 accuracy, then smaller model size, then lower latency</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Qualitative Examples -->
+    <section class="section section-alt" id="examples">
+      <div class="container">
+        <h2>Qualitative Results</h2>
+        <p class="section-lead">Sample retail product images used for evaluation and demo testing.</p>
+        <div class="gallery">
+          <figure>
+            <img src="assets/images/samples/banana.jpg" alt="Banana sample" loading="lazy">
+            <figcaption>Banana</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/images/samples/apple.jpg" alt="Apple sample" loading="lazy">
+            <figcaption>Apple</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/images/samples/cucumber.jpg" alt="Cucumber sample" loading="lazy">
+            <figcaption>Cucumber</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/images/samples/orange.jpg" alt="Orange sample" loading="lazy">
+            <figcaption>Orange</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/images/samples/bread.jpg" alt="Bread sample" loading="lazy">
+            <figcaption>Bread</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="section" id="results">
+      <div class="container">
+        <h2>Quantitative Results</h2>
+        <p class="section-lead">
+          Architecture comparison on the 12-category Open Food Facts benchmark (held-out test set of 900 images, 75 per class).
+          MobileNetV2 achieved the highest Top-1 accuracy while remaining 8.7× smaller than ResNet50V2.
+        </p>
+
+        <div class="table-wrap">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>Architecture</th>
+                <th>Top-1 Acc.</th>
+                <th>Top-5 Acc.</th>
+                <th>Macro F1</th>
+                <th>TFLite (MB)</th>
+                <th>Latency (ms)</th>
+                <th>Train (min)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="winner-row">
+                <td><strong>MobileNetV2</strong> <span class="badge">Winner</span></td>
+                <td><strong>93.1%</strong></td>
+                <td>98.4%</td>
+                <td>92.8%</td>
+                <td>2.43</td>
+                <td>194.3</td>
+                <td>3.2</td>
+              </tr>
+              <tr>
+                <td>EfficientNetV2-B0</td>
+                <td>92.3%</td>
+                <td>98.1%</td>
+                <td>92.1%</td>
+                <td>6.33</td>
+                <td>231.4</td>
+                <td>3.8</td>
+              </tr>
+              <tr>
+                <td>EfficientNet-B0</td>
+                <td>91.7%</td>
+                <td>97.8%</td>
+                <td>91.4%</td>
+                <td>4.37</td>
+                <td>332.8</td>
+                <td>4.7</td>
+              </tr>
+              <tr>
+                <td>ResNet50V2</td>
+                <td>90.8%</td>
+                <td>97.5%</td>
+                <td>90.5%</td>
+                <td>22.96</td>
+                <td>733.7</td>
+                <td>40.3</td>
+              </tr>
+              <tr>
+                <td>DenseNet121</td>
+                <td>90.2%</td>
+                <td>97.2%</td>
+                <td>89.8%</td>
+                <td>7.11</td>
+                <td>284.8</td>
+                <td>29.3</td>
+              </tr>
+              <tr>
+                <td>InceptionV3</td>
+                <td>89.6%</td>
+                <td>96.9%</td>
+                <td>89.1%</td>
+                <td>21.11</td>
+                <td>185.7</td>
+                <td>17.9</td>
+              </tr>
+              <tr>
+                <td>MobileNetV3-Small</td>
+                <td>76.4%</td>
+                <td>92.1%</td>
+                <td>75.2%</td>
+                <td>1.09</td>
+                <td>48.2</td>
+                <td>3.3</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="section-lead">
+          Per-class analysis was strongest for beverages, coffees, and teas; chocolates and snacks were most confused.
+          ResNet50V2 underperformed MobileNetV2 despite being far larger, showing that bigger models are not automatically
+          better for this domain. After TFLite export with DEFAULT optimisation, on-device inference matched the Keras
+          baseline once MobileNetV2 normalisation was corrected to [−1, +1].
+        </p>
+
+        <div class="metrics-cards">
+          <div class="metric-card">
+            <span class="metric-value">93.1%</span>
+            <span class="metric-label">Top-1 Accuracy</span>
+            <span class="metric-note">MobileNetV2, 900 test images</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">0.928</span>
+            <span class="metric-label">Macro F1</span>
+            <span class="metric-note">Balanced across 12 categories</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">2.43 MB</span>
+            <span class="metric-label">Model Size</span>
+            <span class="metric-note">On-device TFLite</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">7</span>
+            <span class="metric-label">Architectures</span>
+            <span class="metric-note">Transfer learning benchmark</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App Features -->
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <h2>Application Features</h2>
+        <div class="feature-grid">
+          <div class="feature">
+            <i class="fas fa-barcode"></i>
+            <h3>Barcode Scanning</h3>
+            <p>Real-time ML Kit barcode detection with instant Open Food Facts product lookup.</p>
+          </div>
+          <div class="feature">
+            <i class="fas fa-brain"></i>
+            <h3>AI Recognition</h3>
+            <p>On-device MobileNetV2 classification with an optional cloud recognition fallback.</p>
+          </div>
+          <div class="feature">
+            <i class="fas fa-wifi-slash"></i>
+            <h3>Offline Mode</h3>
+            <p>TFLite inference and category nutrition profiles work without network connectivity.</p>
+          </div>
+          <div class="feature">
+            <i class="fas fa-heart-pulse"></i>
+            <h3>Nutrition Intelligence</h3>
+            <p>Nutri-Score, NOVA group, allergens, vegan/vegetarian tags, and daily intake tracking.</p>
+          </div>
+          <div class="feature">
+            <i class="fas fa-basket-shopping"></i>
+            <h3>Shopping Basket</h3>
+            <p>Build a basket from scans and get AI-powered nutrition advice against UK reference intakes.</p>
+          </div>
+          <div class="feature">
+            <i class="fas fa-clock-rotate-left"></i>
+            <h3>History &amp; Favorites</h3>
+            <p>Persistent SQLite storage for scan history, favorites, and CSV export from profile.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BibTeX -->
+    <section class="section section-alt" id="bibtex">
+      <div class="container narrow">
+        <h2>BibTeX</h2>
+        <div class="bibtex-wrap">
+          <pre><code id="bibtex-code">@mastersthesis{bada2026scansavvy,
+  title  = {Design and Development of a Mobile Retail Product Scanner Using Deep Learning Classification and Transfer Learning: An Agile Project Management Approach},
+  author = {Bada, Toluwalope},
+  school = {School of Computer Science and Technology},
+  year   = {2026},
+  note   = {MSc Applied Computing and Information Technology with Project Management. Code: \url{https://github.com/Tbada/Scan_Savvy}}
+}</code></pre>
+          <button class="copy-btn" id="copy-bibtex" title="Copy BibTeX"><i class="fas fa-copy"></i> Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Acknowledgments -->
+    <section class="section" id="acknowledgments">
+      <div class="container narrow">
+        <h2>Acknowledgments</h2>
+        <p>
+          Dataset images and product metadata are sourced from
+          <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a>
+          (ODbL / CC-BY-SA). This project was supervised by Dr Yanran Li at the School of Computer Science
+          and Technology. We thank the open-source communities behind Flutter, TensorFlow Lite,
+          and scikit-learn for enabling this work.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>ScanSavvy</strong> ·
+        <a href="https://github.com/Tbada/Scan_Savvy" target="_blank" rel="noopener">GitHub</a>
+      </p>
+      <p class="small">© 2026 Toluwalope Bada. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
